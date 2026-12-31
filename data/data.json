@@ -1,0 +1,70 @@
+{
+  "stories": [
+    {
+      "id": 1,
+      "userName": "yuvaannn._.07",
+      "userProfile": "http://localhost:3000/stories_assets/profile1.jpg"
+    },
+    {
+      "id": 2,
+      "userName": "_.thxngez_._",
+      "userProfile": "http://localhost:3000/stories_assets/profile2.jpg"
+    },
+    {
+      "id": 3,
+      "userName": "violence_mukesh",
+      "userProfile": "http://localhost:3000/stories_assets/profile3.jpg"
+    },
+    {
+      "id": 4,
+      "userName": "_.danish._",
+      "userProfile": "http://localhost:3000/stories_assets/profile4.jpg"
+    },
+    {
+      "id": 5,
+      "userName": "_kethxn_12",
+      "userProfile": "http://localhost:3000/stories_assets/profile5.jpg"
+    },
+    {
+      "id": 6,
+      "userName": "gdgindia",
+      "userProfile": "http://localhost:3000/stories_assets/profile6.jpg"
+    },
+    {
+      "id": 7,
+      "userName": "_.akash_46._",
+      "userProfile": "http://localhost:3000/stories_assets/profile7.jpg"
+    },
+    {
+      "id": 8,
+      "userName": "chennaiipl",
+      "userProfile": "http://localhost:3000/stories_assets/profile8.jpg"
+    }
+  ],
+  "posts" : [
+    {
+        "id" : 1,
+        "profileImage" : "http://localhost:3000/posts_assets/profile7.jpg",
+        "userName" : "_.akash_46._ · 1d",
+        "postImage" : "http://localhost:3000/posts_assets/profile7.jpg",
+        "location" : "Snehadheram Beach",
+        "caption" : "_.akash_46._ 🌊💕 . . . . . . . . . #instagram #fyp #love #ᴛʀᴇɴᴅɪɴɢʀᴇᴇʟs #sea"
+    },
+    {
+        "id" : 2,
+        "profileImage" : "http://localhost:3000/posts_assets/profile1.jpg",
+        "userName" : "yuvaannn._.07 · 3mo",
+        "postImage" : "http://localhost:3000/posts_assets/profile1.jpg",
+        "location" : "Cricket Ground",
+        "caption" : "yuvaannn._.07 🏏 . . . . . . . . . #instagram #ᴛʀᴇɴᴅɪɴɢ #cricket"
+    },
+    {
+        "id" : 3,
+        "profileImage" : "http://localhost:3000/posts_assets/profile3.jpg",
+        "userName" : "violence_mukesh · 7mo",
+        "postImage" : "http://localhost:3000/posts_assets/profile3.jpg",
+        "location" : "Home Town",
+        "caption" : "_.akash_46._ ⚔️ . . . . . . . . . #violence #home"
+    }
+  ]
+}

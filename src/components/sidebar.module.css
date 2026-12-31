@@ -1,0 +1,136 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+
+    padding: 30px 15px 20px 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    background-color: #ffffff;
+
+    /* Keep sidebar fixed during scrolling */
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    z-index: 100;
+
+    /* Shadow only on the right */
+    box-shadow: 5px 0 12px -5px rgba(128, 128, 128, 0.4);
+
+    /* Prevent sidebar itself from scrolling */
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Upper sidebar */
+.upperSidebar {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* Instagram logo */
+.instagram_text {
+    width: 145px;
+    height: auto;
+    object-fit: contain;
+
+    margin: 10px 0 40px 5px;
+}
+
+/* Navigation links */
+.navLinks {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* Navigation items */
+.navLinks p,
+.lowerSidebar p {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+
+    padding: 15px 12px;
+    margin: 5px 0;
+
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: #262626;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+    user-select: none;
+
+    transition: background-color 0.2s ease;
+}
+
+/* Navigation icons */
+.navLinks i,
+.lowerSidebar i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+
+    width: 34px;
+    min-width: 34px;
+
+    margin-right: 14px;
+
+    color: #262626;
+
+    cursor: pointer;
+}
+
+/* Navigation hover */
+.navLinks p:hover,
+.lowerSidebar p:hover {
+    background-color: #f2f2f2;
+}
+
+/* Lower sidebar */
+.lowerSidebar {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* Consistent hand pointer */
+.navLinks p *,
+.lowerSidebar p * {
+    cursor: pointer;
+}
+
+/* Responsive sidebar */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 200px;
+        padding: 20px 10px;
+    }
+
+    .navLinks p,
+    .lowerSidebar p {
+        font-size: 15px;
+        padding: 12px 10px;
+    }
+
+    .navLinks i,
+    .lowerSidebar i {
+        font-size: 22px;
+        margin-right: 10px;
+    }
+}

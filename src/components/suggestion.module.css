@@ -1,0 +1,12 @@
+.suggestionContainer {
+    width: 100%;
+    min-height: 100vh;
+    padding: 24px 20px;
+    background-color: white;
+    box-sizing: border-box;
+}
+
+.suggestionContainer p {
+    font-size: 14px;
+    font-weight: 600;
+}
