@@ -1,8 +1,3 @@
-
-* {
-    box-sizing: border-box;
-}
-
 /* Main post container */
 .posts {
     width: 100%;
@@ -12,11 +7,16 @@
     font-family: Arial, sans-serif;
 }
 
+.posts,
+.posts * {
+    box-sizing: border-box;
+}
+
 /* Post top bar */
 .topBar {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
+    gap: 12px;
 
     width: 100%;
     padding: 12px 4px;
@@ -26,22 +26,34 @@
 .topBar img {
     width: 42px;
     height: 42px;
+    flex-shrink: 0;
 
     border-radius: 50%;
     object-fit: cover;
 
-    margin-right: 12px;
-
     cursor: pointer;
+}
+
+/* Username + location column */
+.userMeta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
 }
 
 /* Username */
 .userName {
+    margin: 0;
     font-size: 14px;
     font-weight: 600;
+    line-height: 1.25;
     color: #262626;
 
-    margin-right: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 
     cursor: pointer;
 }
@@ -52,23 +64,27 @@
 
 /* Location */
 .location {
-    width: 100%;
-    margin-left: 54px;
-    margin-top: -8px;
-
+    margin: 2px 0 0 0;
     font-size: 12px;
+    line-height: 1.25;
     color: #737373;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* Three dots */
 .topBar i {
     margin-left: auto;
     padding: 8px;
+    flex-shrink: 0;
 
     font-size: 20px;
     color: #262626;
 
     cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 /* Post image container */
@@ -110,8 +126,7 @@
 
     cursor: pointer;
 
-    transition: opacity 0.2s ease,
-                transform 0.2s ease;
+    transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 /* Hover effect */
@@ -134,17 +149,10 @@
 }
 
 .caption p {
+    margin: 0;
     font-size: 14px;
     line-height: 1.5;
     color: #262626;
 
     overflow-wrap: anywhere;
-}
-
-/* Consistent pointer */
-.topBar img,
-.topBar .userName,
-.topBar i,
-.socials i {
-    cursor: pointer;
 }
