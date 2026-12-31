@@ -1,0 +1,51 @@
+.loadingContainer {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loadingText {
+    font-family: Arial, sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 6px;
+
+    background: linear-gradient(
+        90deg,
+        #833ab4,
+        #c13584,
+        #e1306c,
+        #fd1d1d,
+        #f77737,
+        #fcaf45,
+        #833ab4
+    );
+
+    background-size: 300% auto;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: instagramShine 2.5s ease-in-out infinite;
+}
+
+@keyframes instagramShine {
+    0% {
+        background-position: 0% center;
+        opacity: 0.4;
+    }
+
+    50% {
+        background-position: 100% center;
+        opacity: 1;
+    }
+
+    100% {
+        background-position: 0% center;
+        opacity: 0.4;
+    }
+}

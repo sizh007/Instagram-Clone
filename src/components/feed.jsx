@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react'
+
 import Story from './story_template'
 import Post from './post_template'
+import Loading from './loading'
+import ErrorDisplay from './error'
 import styles from './feed.module.css'
 
 function Feed() {
@@ -14,47 +17,63 @@ function Feed() {
 
     useEffect(() => {
         
-        async function fetchData() {
+        async function fetchFeed() {
             try {
                 const [fetched_stories, fetched_posts] = await Promise.all([
-                    fetch("http://localhost:3000/stories"),
-                    fetch("http://localhost:3000/posts")
+                    fetch("http://localhost:3000/stories/"),
+                    fetch("http://localhost:3000/posts/")
                 ])
 
-                if(!fetched_stories.ok) {
-                    throw new Error(`HTTP error Status: ${fetched_stories.status}`)
+                if (!fetched_stories.ok) {
+                    throw {
+                        code: fetched_stories.status,
+                        message: fetched_stories.statusText,
+                        url: fetched_stories.url
+                    };
                 }
 
-                if(!fetched_posts.ok) {
-                    throw new Error(`HTTP error Status: ${fetched_posts.status}`)
+
+                if (!fetched_posts.ok) {
+                    throw {
+                        code: fetched_posts.status,
+                        message: fetched_posts.statusText,
+                        url: fetched_posts.url
+                    };
                 }
+
 
                 const storiesData = await fetched_stories.json()
-
                 const postsData = await fetched_posts.json()
 
                 setUserStoriesData(storiesData)
-
                 setUserPostsData(postsData)
+
             } catch (err) {
-                console.error(`Error occured : ${err.message}`)
-                setError(err.message)
+                console.error("Error occurred:", err)
+
+                setError({
+                    code: err.code || "Network Error",
+                    message: err.message || "Something went wrong",
+                    url: err.url || null
+                })
             } finally {
                 setLoadingState(false)
             }
         }
 
-        fetchData()
+        fetchFeed()
 
     }, [])
 
     if (loading) {
-        return <p>loading...</p>
+        return <Loading />
     }
 
     if (error) {
-        return <p>{error}</p>
+        return <ErrorDisplay error={error}/>
     }
+
+    if (!userStoriesData || !userPostsData) return <p></p>
 
     const stories_list = userStoriesData.map((user) => {
                             return (
