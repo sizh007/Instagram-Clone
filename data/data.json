@@ -66,5 +66,37 @@
         "location" : "Home Town",
         "caption" : "_.akash_46._ ⚔️ . . . . . . . . . #violence #home"
     }
+  ],
+  "suggestions" : [
+    {
+      "id" : 1,
+      "userProfile" : "http://localhost:3000/suggestion_assets/suggestion1.jpg",
+      "userName" : "prithiv_07_",
+      "description" : "Followed by mithunn.13, sujith._.offl + 40 more"
+    },
+    {
+      "id" : 2,
+      "userProfile" : "http://localhost:3000/suggestion_assets/suggestion2.jpg",
+      "userName" : "bharaniiiii._.15",
+      "description" : "Followed by yuvaannn._.07, abrar_.rahiman + 110 more"
+    },
+    {
+      "id" : 3,
+      "userProfile" : "http://localhost:3000/suggestion_assets/suggestion3.jpg",
+      "userName" : "santhosh_162007",
+      "description" : "Followed by yuvaannn._.07, abrar_.rahiman + 17 more"
+    },
+    {
+      "id" : 4,
+      "userProfile" : "http://localhost:3000/suggestion_assets/suggestion4.jpg",
+      "userName" : "_anjayy._",
+      "description" : "Followed by anjay4lll, _.kesavx._, and solo__boy__mourishan__"
+    },
+    {
+      "id" : 5,
+      "userProfile" : "http://localhost:3000/suggestion_assets/suggestion5.jpg",
+      "userName" : "__nisanthhh",
+      "description" : "Followed by bharaniiiii._.15, yuvaannn._.07 + 42 more"
+    }
   ]
 }

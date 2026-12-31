@@ -49,7 +49,7 @@ function Feed() {
                 setUserPostsData(postsData)
 
             } catch (err) {
-                console.error("Error occurred:", err)
+                console.error(`Feed Fetch Error \n ${err}`)
 
                 setError({
                     code: err.code || "Network Error",
@@ -70,7 +70,9 @@ function Feed() {
     }
 
     if (error) {
-        return <ErrorDisplay error={error}/>
+        return <ErrorDisplay 
+                    error={error}
+                />
     }
 
     if (!userStoriesData || !userPostsData) return <p></p>

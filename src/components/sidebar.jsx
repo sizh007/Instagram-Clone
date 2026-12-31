@@ -1,29 +1,53 @@
-import styles from './sidebar.module.css'
-
-let instagram_text_image = "/instagram-text.png"
+import styles from './sidebar.module.css';
 
 function Sidebar() {
     return (
-        <>
-            <div className={styles.sidebar}>
-                <div className={styles.upperSidebar}>
-                    <img src={instagram_text_image} alt="Instagram" className={styles.instagram_text} />
-                    <nav className={styles.navLinks}>
-                        <p><i className="bi bi-house-door-fill"></i>Home</p>
-                        <p><i className="bi bi-file-play"></i>Reels</p>
-                        <p><i className="bi bi-send"></i>Messages</p>
-                        <p><i className="bi bi-search"></i>Search</p>
-                        <p><i className="bi bi-balloon-heart-fill"></i>Notification</p>
-                        <p><i className="bi bi-person-circle"></i>Profile</p>
-                    </nav>
-                </div>
-                <div className={styles.lowerSidebar}>
-                    <p><i className="bi bi-threads"></i>Threads</p>
-                    <p><i className="bi bi-list"></i>More</p>
-                </div>
+        <aside className={styles.sidebar} aria-label="Primary sidebar">
+            <div className={styles.upperSidebar}>
+                <a href="#top" className={styles.instagram_text} aria-label="Instagram Home">
+                    Instagram
+                </a>
+
+                <nav className={styles.navLinks} aria-label="Main navigation">
+                    <button type="button" className={`${styles.navItem} ${styles.active}`}>
+                        <i className="bi bi-house-door-fill" aria-hidden="true"></i>
+                        <span>Home</span>
+                    </button>
+                    <button type="button" className={styles.navItem}>
+                        <i className="bi bi-file-play" aria-hidden="true"></i>
+                        <span>Reels</span>
+                    </button>
+                    <button type="button" className={styles.navItem}>
+                        <i className="bi bi-send" aria-hidden="true"></i>
+                        <span>Messages</span>
+                    </button>
+                    <button type="button" className={styles.navItem}>
+                        <i className="bi bi-search" aria-hidden="true"></i>
+                        <span>Search</span>
+                    </button>
+                    <button type="button" className={styles.navItem}>
+                        <i className="bi bi-balloon-heart" aria-hidden="true"></i>
+                        <span>Notifications</span>
+                    </button>
+                    <button type="button" className={styles.navItem}>
+                        <i className="bi bi-person-circle" aria-hidden="true"></i>
+                        <span>Profile</span>
+                    </button>
+                </nav>
             </div>
-        </>
+
+            <div className={styles.lowerSidebar}>
+                <button type="button" className={styles.navItem}>
+                    <i className="bi bi-threads" aria-hidden="true"></i>
+                    <span>Threads</span>
+                </button>
+                <button type="button" className={styles.navItem}>
+                    <i className="bi bi-list" aria-hidden="true"></i>
+                    <span>More</span>
+                </button>
+            </div>
+        </aside>
     );
 }
 
-export default Sidebar
+export default Sidebar;
