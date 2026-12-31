@@ -9,12 +9,12 @@ function Sidebar() {
     return (
         <aside className={styles.sidebar} aria-label="Primary sidebar">
             <div className={styles.upperSidebar}>
-                <a onClick={() => navigateTo("/Instagram-Clone/")} className={styles.instagram_text} aria-label="Instagram Home">
+                <a onClick={() => navigateTo("/")} className={styles.instagram_text} aria-label="Instagram Home">
                     Instagram
                 </a>
 
                 <nav className={styles.navLinks} aria-label="Main navigation">
-                    <button type="button" className={`${styles.navItem} ${styles.active}`}  onClick={()=>navigateTo("/Instagram-Clone/home")}>
+                    <button type="button" className={`${styles.navItem} ${styles.active}`}  onClick={()=>navigateTo("/home")}>
                         <i className="bi bi-house-door" aria-hidden="true"></i>
                         <span>Home</span>
                     </button>
@@ -22,7 +22,7 @@ function Sidebar() {
                         <i className="bi bi-file-play" aria-hidden="true"></i>
                         <span>Reels</span>
                     </button>
-                    <button type="button" className={styles.navItem} onClick={()=>navigateTo("/Instagram-Clone/message")}>
+                    <button type="button" className={styles.navItem} onClick={()=>navigateTo("/message")}>
                         <i className="bi bi-send" aria-hidden="true"></i>
                         <span>Messages</span>
                     </button>

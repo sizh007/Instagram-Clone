@@ -6,21 +6,15 @@ import NotFound from './components/notFound.jsx'
 
 import './App.css'
 
-const routes = createBrowserRouter([
-  {
-    path : "/Instagram-Clone/",
-    element : <Home />,
-    errorElement: <NotFound />
-  },
-  {
-    path : "/Instagram-Clone/home",
-    element : <Home />
-  },
-  {
-    path : "/Instagram-Clone/message",
-    element : <Message />
-  }
-]);
+
+const routes = createBrowserRouter(
+  [
+    { path: "/", element: <Home />, errorElement: <NotFound /> },
+    { path: "/home", element: <Home />, errorElement: <NotFound /> },
+    { path: "/message", element: <Message />, errorElement: <NotFound /> },
+  ],
+  { basename: import.meta.env.BASE_URL }
+);
 
 function App() {
 
