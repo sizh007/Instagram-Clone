@@ -17,7 +17,7 @@ function Suggestion() {
         async function fetchSuggestions() {
             
             try {
-                const fetched_suggestions = await fetch("http://localhost:3000/suggestions/")
+                const fetched_suggestions = await fetch("https://instagram-clone.xofe-cc.workers.dev/suggestions")
 
                 if (!fetched_suggestions.ok) {
                     throw {

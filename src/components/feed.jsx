@@ -20,8 +20,8 @@ function Feed() {
         async function fetchFeed() {
             try {
                 const [fetched_stories, fetched_posts] = await Promise.all([
-                    fetch("http://localhost:3000/stories/"),
-                    fetch("http://localhost:3000/posts/")
+                    fetch("https://instagram-clone.xofe-cc.workers.dev/stories"),
+                    fetch("https://instagram-clone.xofe-cc.workers.dev/posts")
                 ])
 
                 if (!fetched_stories.ok) {
