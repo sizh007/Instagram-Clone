@@ -9,12 +9,12 @@ function Sidebar() {
     return (
         <aside className={styles.sidebar} aria-label="Primary sidebar">
             <div className={styles.upperSidebar}>
-                <a onClick={() => navigateTo("/")} className={styles.instagram_text} aria-label="Instagram Home">
+                <p onClick={() => navigateTo("/")} className={styles.instagram_text} aria-label="Instagram Home">
                     Instagram
-                </a>
+                </p>
 
                 <nav className={styles.navLinks} aria-label="Main navigation">
-                    <button type="button" className={`${styles.navItem} ${styles.active}`}  onClick={()=>navigateTo("/home")}>
+                    <button type="button" className={styles.navItem}  onClick={()=>navigateTo("/home")}>
                         <i className="bi bi-house-door" aria-hidden="true"></i>
                         <span>Home</span>
                     </button>

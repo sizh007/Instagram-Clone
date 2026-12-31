@@ -1,14 +1,8 @@
-.sidebar,
-.sidebar * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
 .sidebar {
+    box-sizing: border-box;
     width: 100%;
     height: 100%;
-    padding: 24px 12px 20px 12px;
+    padding: 24px 12px 20px;
 
     display: flex;
     flex-direction: column;
@@ -27,13 +21,20 @@
     display: flex;
     flex-direction: column;
     width: 100%;
+    gap: 6px;
 }
 
-/* Wordmark */
+/* Wordmark (prefer <button type="button"> or <Link> in JSX) */
 .instagram_text {
     display: inline-flex;
     align-items: center;
-    padding: 8px 12px 32px 12px;
+    width: fit-content;
+    margin: 0 0 24px;
+    padding: 8px 12px;
+
+    background: transparent;
+    border: none;
+    border-radius: 10px;
     text-decoration: none;
     color: #000000;
 
@@ -41,19 +42,27 @@
     font-size: 40px;
     line-height: 1;
     letter-spacing: 0.6px;
-    -webkit-font-smoothing: antialiased;
+    cursor: pointer;
     user-select: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+.instagram_text:focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 2px;
 }
 
 /* Nav items */
 .navItem {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: 16px;
 
     width: 100%;
+    min-height: 52px;
     padding: 13px 14px;
-    margin: 3px 0;
+    margin: 0;
 
     background: transparent;
     border: none;
@@ -67,28 +76,18 @@
     color: #111111;
     text-align: left;
 
-    font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 
     cursor: pointer;
     user-select: none;
-    transition: background-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .navItem span {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-}
-
-.navItem:hover {
-    background-color: #f2f2f2;
-    color: #000000;
-}
-
-.navItem:active {
-    transform: scale(0.98);
 }
 
 .navItem i {
@@ -99,37 +98,64 @@
     height: 26px;
     flex-shrink: 0;
     font-size: 25px;
+    line-height: 1;
     color: #000000;
     transition: transform 0.15s ease;
+}
+
+.navItem:hover {
+    background-color: #f2f2f2;
+    color: #000000;
 }
 
 .navItem:hover i {
     transform: scale(1.04);
 }
 
+.navItem:focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 2px;
+}
+
+.navItemActive {
+    font-weight: 700;
+    color: #000000;
+}
+
 /* Medium screens: icon-only rail */
 @media (max-width: 1100px) {
     .sidebar {
         align-items: center;
-        padding: 24px 8px 20px 8px;
+        padding: 24px 8px 20px;
+    }
+
+    .upperSidebar,
+    .lowerSidebar,
+    .navLinks {
+        align-items: center;
     }
 
     .instagram_text {
         justify-content: center;
-        padding: 8px 0 28px 0;
+        margin-bottom: 20px;
+        padding: 0;
+        width: 48px;
+        height: 48px;
         font-size: 0;
     }
 
     .instagram_text::before {
-        content: "\F215"; /* Bootstrap Icons camera */
+        content: "\F215";
         font-family: "bootstrap-icons";
         font-size: 24px;
+        line-height: 1;
     }
 
     .navItem {
         justify-content: center;
         width: 48px;
         height: 48px;
+        min-height: 48px;
         padding: 0;
         gap: 0;
     }
@@ -141,8 +167,21 @@
 
 /* Smaller screens */
 @media (max-width: 768px) {
+    .instagram_text,
     .navItem {
         width: 44px;
         height: 44px;
+        min-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navItem,
+    .navItem i {
+        transition: none;
+    }
+
+    .navItem:hover i {
+        transform: none;
     }
 }

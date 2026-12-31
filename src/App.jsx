@@ -1,4 +1,4 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { createHashRouter, RouterProvider } from 'react-router-dom'
 
 import Home from './pages/Home.jsx'
 import Message from './pages/Message.jsx'
@@ -6,23 +6,14 @@ import NotFound from './components/notFound.jsx'
 
 import './App.css'
 
-
-const routes = createBrowserRouter(
-  [
-    { path: "/", element: <Home />, errorElement: <NotFound /> },
-    { path: "/home", element: <Home />, errorElement: <NotFound /> },
-    { path: "/message", element: <Message />, errorElement: <NotFound /> },
-  ],
-  { basename: import.meta.env.BASE_URL }
-);
+const router = createHashRouter([
+  { path: "/", element: <Home />, errorElement: <NotFound /> },
+  { path: "/home", element: <Home />, errorElement: <NotFound /> },
+  { path: "/message", element: <Message />, errorElement: <NotFound /> },
+])
 
 function App() {
-
-  return (
-    <>
-      <RouterProvider router={routes} />
-    </>
-  )
+  return <RouterProvider router={router} />
 }
 
 export default App
