@@ -3,66 +3,66 @@
     {
       "id": 1,
       "userName": "yuvaannn._.07",
-      "userProfile": "http://localhost:3000/stories_assets/profile1.jpg"
+      "userProfile": "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/stories_assets/profile1.jpg"
     },
     {
       "id": 2,
       "userName": "_.thxngez_._",
-      "userProfile": "http://localhost:3000/stories_assets/profile2.jpg"
+      "userProfile": "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/stories_assets/profile2.jpg"
     },
     {
       "id": 3,
       "userName": "violence_mukesh",
-      "userProfile": "http://localhost:3000/stories_assets/profile3.jpg"
+      "userProfile": "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/stories_assets/profile3.jpg"
     },
     {
       "id": 4,
       "userName": "_.danish._",
-      "userProfile": "http://localhost:3000/stories_assets/profile4.jpg"
+      "userProfile": "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/stories_assets/profile4.jpg"
     },
     {
       "id": 5,
       "userName": "_kethxn_12",
-      "userProfile": "http://localhost:3000/stories_assets/profile5.jpg"
+      "userProfile": "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/stories_assets/profile5.jpg"
     },
     {
       "id": 6,
       "userName": "gdgindia",
-      "userProfile": "http://localhost:3000/stories_assets/profile6.jpg"
+      "userProfile": "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/stories_assets/profile6.jpg"
     },
     {
       "id": 7,
       "userName": "_.akash_46._",
-      "userProfile": "http://localhost:3000/stories_assets/profile7.jpg"
+      "userProfile": "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/stories_assets/profile7.jpg"
     },
     {
       "id": 8,
       "userName": "chennaiipl",
-      "userProfile": "http://localhost:3000/stories_assets/profile8.jpg"
+      "userProfile": "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/stories_assets/profile8.jpg"
     }
   ],
   "posts" : [
     {
         "id" : 1,
-        "profileImage" : "http://localhost:3000/posts_assets/profile7.jpg",
+        "profileImage" : "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/posts_assets/profile7.jpg",
         "userName" : "_.akash_46._ · 1d",
-        "postImage" : "http://localhost:3000/posts_assets/profile7.jpg",
+        "postImage" : "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/posts_assets/profile7.jpg",
         "location" : "Snehadheram Beach",
         "caption" : "_.akash_46._ 🌊💕 . . . . . . . . . #instagram #fyp #love #ᴛʀᴇɴᴅɪɴɢʀᴇᴇʟs #sea"
     },
     {
         "id" : 2,
-        "profileImage" : "http://localhost:3000/posts_assets/profile1.jpg",
+        "profileImage" : "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/posts_assets/profile1.jpg",
         "userName" : "yuvaannn._.07 · 3mo",
-        "postImage" : "http://localhost:3000/posts_assets/profile1.jpg",
+        "postImage" : "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/posts_assets/profile1.jpg",
         "location" : "Cricket Ground",
         "caption" : "yuvaannn._.07 🏏 . . . . . . . . . #instagram #ᴛʀᴇɴᴅɪɴɢ #cricket"
     },
     {
         "id" : 3,
-        "profileImage" : "http://localhost:3000/posts_assets/profile3.jpg",
+        "profileImage" : "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/posts_assets/profile3.jpg",
         "userName" : "violence_mukesh · 7mo",
-        "postImage" : "http://localhost:3000/posts_assets/profile3.jpg",
+        "postImage" : "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/posts_assets/profile3.jpg",
         "location" : "Home Town",
         "caption" : "_.akash_46._ ⚔️ . . . . . . . . . #violence #home"
     }
@@ -70,31 +70,31 @@
   "suggestions" : [
     {
       "id" : 1,
-      "userProfile" : "http://localhost:3000/suggestion_assets/suggestion1.jpg",
+      "userProfile" : "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/suggestion_assets/suggestion1.jpg",
       "userName" : "prithiv_07_",
       "description" : "Followed by mithunn.13, sujith._.offl + 40 more"
     },
     {
       "id" : 2,
-      "userProfile" : "http://localhost:3000/suggestion_assets/suggestion2.jpg",
+      "userProfile" : "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/suggestion_assets/suggestion2.jpg",
       "userName" : "bharaniiiii._.15",
       "description" : "Followed by yuvaannn._.07, abrar_.rahiman + 110 more"
     },
     {
       "id" : 3,
-      "userProfile" : "http://localhost:3000/suggestion_assets/suggestion3.jpg",
+      "userProfile" : "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/suggestion_assets/suggestion3.jpg",
       "userName" : "santhosh_162007",
       "description" : "Followed by yuvaannn._.07, abrar_.rahiman + 17 more"
     },
     {
       "id" : 4,
-      "userProfile" : "http://localhost:3000/suggestion_assets/suggestion4.jpg",
+      "userProfile" : "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/suggestion_assets/suggestion4.jpg",
       "userName" : "_anjayy._",
       "description" : "Followed by anjay4lll, _.kesavx._, and solo__boy__mourishan__"
     },
     {
       "id" : 5,
-      "userProfile" : "http://localhost:3000/suggestion_assets/suggestion5.jpg",
+      "userProfile" : "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/suggestion_assets/suggestion5.jpg",
       "userName" : "__nisanthhh",
       "description" : "Followed by bharaniiiii._.15, yuvaannn._.07 + 42 more"
     }
