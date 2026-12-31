@@ -1,15 +1,20 @@
+import { useNavigate } from 'react-router-dom'
+
 import styles from './sidebar.module.css';
 
 function Sidebar() {
+
+    const navigateTo = useNavigate()
+
     return (
         <aside className={styles.sidebar} aria-label="Primary sidebar">
             <div className={styles.upperSidebar}>
-                <a href="#top" className={styles.instagram_text} aria-label="Instagram Home">
+                <a onClick={() => navigateTo("/Instagram-Clone/")} className={styles.instagram_text} aria-label="Instagram Home">
                     Instagram
                 </a>
 
                 <nav className={styles.navLinks} aria-label="Main navigation">
-                    <button type="button" className={`${styles.navItem} ${styles.active}`}>
+                    <button type="button" className={`${styles.navItem} ${styles.active}`}  onClick={()=>navigateTo("/Instagram-Clone/home")}>
                         <i className="bi bi-house-door-fill" aria-hidden="true"></i>
                         <span>Home</span>
                     </button>
@@ -17,7 +22,7 @@ function Sidebar() {
                         <i className="bi bi-file-play" aria-hidden="true"></i>
                         <span>Reels</span>
                     </button>
-                    <button type="button" className={styles.navItem}>
+                    <button type="button" className={styles.navItem} onClick={()=>navigateTo("/Instagram-Clone/message")}>
                         <i className="bi bi-send" aria-hidden="true"></i>
                         <span>Messages</span>
                     </button>

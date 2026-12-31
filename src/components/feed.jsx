@@ -93,6 +93,7 @@ function Feed() {
                                     key={post.id}
                                     profileImage={post.profileImage}
                                     userName={post.userName}
+                                    date={post.date}
                                     postImage={post.postImage}
                                     location={post.location}
                                     caption={post.caption}

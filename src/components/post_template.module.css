@@ -58,8 +58,9 @@
     cursor: pointer;
 }
 
-.userName:hover {
-    text-decoration: underline;
+.userName span {
+    font-weight: 400;
+    color: #737373;
 }
 
 /* Location */
@@ -72,6 +73,7 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    cursor: pointer;
 }
 
 /* Three dots */

@@ -9,7 +9,7 @@ function Post(props) {
           alt={`${props.userName} profile image`}
         />
         <div className={styles.userMeta}>
-          <p className={styles.userName}>{props.userName}</p>
+          <p className={styles.userName}>{props.userName} · <span>{props.date}</span></p>
           {props.location && (
             <p className={styles.location}>{props.location}</p>
           )}

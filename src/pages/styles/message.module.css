@@ -1,0 +1,109 @@
+:root {
+  --sidebar-width: 15%;
+  --sidebar-border: #dbdbdb;
+  --sidebar-bg: #ffffff;
+  --mobile-nav-height: 56px;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+.mainContainer {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  background-color: var(--sidebar-bg);
+  color: #000000;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.sidebarContainer {
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  height: 100dvh;
+  padding: 20px 12px;
+  border-right: 1px solid var(--sidebar-border);
+  background-color: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.userProfiles {
+  box-sizing: border-box;
+  margin-left: var(--sidebar-width);
+  flex: 0 0 396px;
+  height: 100dvh;
+  border-right: 1px solid var(--sidebar-border);
+  background-color: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sidebar-border) transparent;
+}
+
+.messagePanel {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100dvh;
+  background-color: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .userProfiles {
+    flex: 0 0 300px;
+  }
+}
+
+/* Smaller screens */
+@media (max-width: 768px) {
+  .sidebarContainer {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: var(--mobile-nav-height);
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 0 12px;
+    border-right: none;
+    border-top: 1px solid var(--sidebar-border);
+    overflow-y: visible;
+  }
+
+  .userProfiles {
+    margin-left: 0;
+    flex: 1 1 100%;
+    height: calc(100dvh - var(--mobile-nav-height));
+    border-right: none;
+  }
+
+  .mainContainer.messagePanelOpen .userProfiles {
+    display: none;
+  }
+
+  .mainContainer:not(.messagePanelOpen) .messagePanel {
+    display: none;
+  }
+
+  .mainContainer.messagePanelOpen .messagePanel {
+    height: calc(100dvh - var(--mobile-nav-height));
+  }
+}
