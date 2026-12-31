@@ -23,13 +23,16 @@
     flex-wrap: nowrap;
 
     gap: 12px;
+
     width: 100%;
-    padding: 12px;
+    padding: 12px 0;
 
-    background-color: white;
-    border: 1px solid #dbdbdb;
-    border-radius: 8px;
+    /* Remove enclosed card appearance */
+    background: transparent;
+    border: none;
+    border-radius: 0;
 
+    /* Horizontal scrolling */
     overflow-x: auto;
     scrollbar-width: none;
 }
