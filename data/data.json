@@ -98,5 +98,49 @@
       "userName" : "__nisanthhh",
       "description" : "Followed by bharaniiiii._.15, yuvaannn._.07 + 42 more"
     }
+  ],
+  "messages" : [
+    {
+      "id" : 1,
+      "userName" : "yuvaannn._.07",
+      "userProfile" : "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/messages_assets/profile1.jpg",
+      "lastMessage" : "hai bro how are you iam fine good to see ya",
+      "messageCount": "3"
+    },
+    {
+      "id": 2,
+      "userName": "_.thxngez_._",
+      "userProfile": "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/messages_assets/profile2.jpg",
+      "lastMessage" : "hai bro how are you iam fine good to see ya",
+      "messageCount": "3"
+    },
+    {
+      "id": 3,
+      "userName": "violence_mukesh",
+      "userProfile": "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/messages_assets/profile3.jpg",
+      "lastMessage" : "hai bro how are you iam fine good to see ya",
+      "messageCount": "3"
+    },
+    {
+      "id": 4,
+      "userName": "_.danish._",
+      "userProfile": "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/messages_assets/profile4.jpg",
+      "lastMessage" : "hai bro how are you iam fine good to see ya",
+      "messageCount": "3"
+    },
+    {
+      "id": 5,
+      "userName": "_kethxn_12",
+      "userProfile": "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/messages_assets/profile5.jpg",
+      "lastMessage" : "hai bro how are you iam fine good to see ya",
+      "messageCount": "3"
+    },
+    {
+      "id": 6,
+      "userName": "_.akash_46._",
+      "userProfile": "https://raw.githubusercontent.com/sizh007/instagram-clone-image-server/main/messages_assets/profile6.jpg",
+      "lastMessage" : "hai bro how are you iam fine good to see ya",
+      "messageCount": "3"
+    }
   ]
 }

@@ -1,0 +1,75 @@
+.chatAreaContainer {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background-color: #ffffff;
+  overflow: hidden;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ~25% of full viewport (29.4% of the 85% chatsPanel) */
+.userProfiles {
+  box-sizing: border-box;
+  flex: 0 0 29.4%;
+  width: 29.4%;
+  min-width: 240px;
+  height: 100%;
+  border-right: 1px solid #dbdbdb;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #dbdbdb transparent;
+}
+
+/* ~60% of full viewport (remaining space in chatsPanel) */
+.messagePanel {
+  box-sizing: border-box;
+  flex: 1 1 70.6%;
+  min-width: 0;
+  height: 100%;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .userProfiles {
+    flex: 0 0 36%;
+    width: 36%;
+    min-width: 200px;
+  }
+}
+
+/* Mobile: stack/toggle full-width panels */
+@media (max-width: 768px) {
+  .userProfiles {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    border-right: none;
+  }
+
+  .messagePanel {
+    display: none;
+  }
+
+  /* Toggle .messagePanelOpen on .chatAreaContainer when a chat is selected */
+  .chatAreaContainer.messagePanelOpen .userProfiles {
+    display: none;
+  }
+
+  .chatAreaContainer.messagePanelOpen .messagePanel {
+    display: flex;
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}

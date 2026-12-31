@@ -15,7 +15,7 @@ function Sidebar() {
 
                 <nav className={styles.navLinks} aria-label="Main navigation">
                     <button type="button" className={`${styles.navItem} ${styles.active}`}  onClick={()=>navigateTo("/Instagram-Clone/home")}>
-                        <i className="bi bi-house-door-fill" aria-hidden="true"></i>
+                        <i className="bi bi-house-door" aria-hidden="true"></i>
                         <span>Home</span>
                     </button>
                     <button type="button" className={styles.navItem}>

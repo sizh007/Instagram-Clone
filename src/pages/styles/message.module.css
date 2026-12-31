@@ -21,6 +21,7 @@ html {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
+/* Fixed 15% sidebar — matches Home page */
 .sidebarContainer {
   box-sizing: border-box;
   position: fixed;
@@ -38,23 +39,11 @@ html {
   z-index: 10;
 }
 
-.userProfiles {
+/* Remaining 85% chats panel */
+.chatsPanel {
   box-sizing: border-box;
   margin-left: var(--sidebar-width);
-  flex: 0 0 396px;
-  height: 100dvh;
-  border-right: 1px solid var(--sidebar-border);
-  background-color: var(--sidebar-bg);
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--sidebar-border) transparent;
-}
-
-.messagePanel {
-  box-sizing: border-box;
-  flex: 1 1 auto;
+  width: calc(100% - var(--sidebar-width));
   min-width: 0;
   height: 100dvh;
   background-color: var(--sidebar-bg);
@@ -62,16 +51,11 @@ html {
   flex-direction: column;
   overflow-y: auto;
   position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sidebar-border) transparent;
 }
 
-/* Tablet */
-@media (max-width: 1024px) {
-  .userProfiles {
-    flex: 0 0 300px;
-  }
-}
-
-/* Smaller screens */
+/* Smaller screens: bottom nav bar */
 @media (max-width: 768px) {
   .sidebarContainer {
     top: auto;
@@ -88,22 +72,9 @@ html {
     overflow-y: visible;
   }
 
-  .userProfiles {
+  .chatsPanel {
     margin-left: 0;
-    flex: 1 1 100%;
-    height: calc(100dvh - var(--mobile-nav-height));
-    border-right: none;
-  }
-
-  .mainContainer.messagePanelOpen .userProfiles {
-    display: none;
-  }
-
-  .mainContainer:not(.messagePanelOpen) .messagePanel {
-    display: none;
-  }
-
-  .mainContainer.messagePanelOpen .messagePanel {
+    width: 100%;
     height: calc(100dvh - var(--mobile-nav-height));
   }
 }

@@ -1,8 +1,10 @@
 import Sidebar from '../components/sidebar';
+import ChatArea from '../components/chatMessages';
 
 import styles from './styles/message.module.css'
 
 function Message() {
+
     return (
 
         <div className={styles.mainContainer}>
@@ -11,12 +13,8 @@ function Message() {
                 <Sidebar />
             </div>
 
-            <div className={styles.userProfiles}>
-
-            </div>
-
-            <div className={styles.messagePanel}>
-                
+            <div className={styles.chatsPanel}>
+                <ChatArea />
             </div>
 
         </div>
