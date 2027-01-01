@@ -5,12 +5,21 @@ import styles from './styles/reels.module.css';
 const DEMO_REELS = [
     {
         id: 1,
-        username: 'user.name',
+        username: 'user.name1',
         caption: 'Caption of reels goes here',
         audio: 'Original audio · user.name',
-        likes: '48.2K',
-        comments: '612',
-        shares: '1,940',
+        likes: '1.65K',
+        comments: '165',
+        shares: '1,650',
+    },
+    {
+        id: 2,
+        username: 'user.name2',
+        caption: 'Caption of reels goes here',
+        audio: 'Original audio · user.name',
+        likes: '615K',
+        comments: '615',
+        shares: '6,150',
     },
 ];
 

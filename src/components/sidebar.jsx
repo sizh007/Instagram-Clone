@@ -42,11 +42,11 @@ function Sidebar() {
             </div>
 
             <div className={styles.lowerSidebar}>
-                <button type="button" className={styles.navItem}>
+                <button type="button" className={styles.navItem} onClick={()=>navigateTo("/threads")}>
                     <i className="bi bi-threads" aria-hidden="true"></i>
                     <span>Threads</span>
                 </button>
-                <button type="button" className={styles.navItem}>
+                <button type="button" className={styles.navItem} onClick={()=>navigateTo("/more")}>
                     <i className="bi bi-list" aria-hidden="true"></i>
                     <span>More</span>
                 </button>

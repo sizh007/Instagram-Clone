@@ -1,0 +1,120 @@
+:root {
+  --sidebar-width: 15%;
+  --sidebar-border: #dbdbdb;
+  --sidebar-bg: #ffffff;
+  --mobile-nav-height: 56px;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+.mainContainer {
+  box-sizing: border-box;
+  display: flex;
+  width: calc(100% - var(--sidebar-width));
+  margin-left: var(--sidebar-width);
+  min-height: 100dvh;
+  background-color: var(--sidebar-bg);
+  color: #0f0f0f;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.sidebarContainer {
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  height: 100dvh;
+  padding: 20px 12px;
+  border-right: 1px solid var(--sidebar-border);
+  background-color: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+/* Centered message area occupying the remaining 85% */
+.moreMessage {
+  box-sizing: border-box;
+  flex: 1;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  background-color: var(--sidebar-bg);
+}
+
+.message {
+  margin: 0;
+  padding: 28px 36px;
+  max-width: 520px;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--sidebar-border);
+  border-radius: 16px;
+  background-color: #fafafa;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 500;
+  color: #262626;
+  line-height: 1.5;
+}
+
+.repoLink {
+  color: #0095f6;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+.repoLink:hover {
+  color: #00376b;
+  border-bottom-color: #00376b;
+}
+
+.repoLink:focus-visible {
+  outline: 2px solid #0095f6;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* Mobile: bottom nav bar */
+@media (max-width: 768px) {
+  .mainContainer {
+    flex-direction: column;
+    margin-left: 0;
+    width: 100%;
+    padding-bottom: var(--mobile-nav-height);
+  }
+
+  .sidebarContainer {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: var(--mobile-nav-height);
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 0 12px;
+    border-right: none;
+    border-top: 1px solid var(--sidebar-border);
+    overflow-y: visible;
+  }
+
+  .moreMessage {
+    min-height: calc(100dvh - var(--mobile-nav-height));
+    padding: 1.5rem;
+  }
+
+  .message {
+    padding: 22px 24px;
+  }
+}
