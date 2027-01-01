@@ -81,7 +81,7 @@ function ChatArea() {
             </div>
 
             <div className={styles.messagePanel}>
-                
+                <p className={styles.chatView}>Start Chatting</p>
             </div>
 
         </div>

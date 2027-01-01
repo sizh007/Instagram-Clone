@@ -1,0 +1,345 @@
+:root {
+  --sidebar-width: 15%;
+  --sidebar-border: #dbdbdb;
+  --sidebar-bg: #ffffff;
+  --mobile-nav-height: 56px;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+.mainContainer {
+  box-sizing: border-box;
+  margin-left: var(--sidebar-width);
+  width: calc(100% - var(--sidebar-width));
+  min-height: 100dvh;
+  background-color: var(--sidebar-bg);
+  color: #0f0f0f;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.sidebarContainer {
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  height: 100dvh;
+  padding: 20px 12px;
+  border-right: 1px solid var(--sidebar-border);
+  background-color: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.searchPage {
+  box-sizing: border-box;
+  min-height: 100dvh;
+  display: flex;
+  align-items: flex-start; /* required for sticky children */
+}
+
+.searchPanel {
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  width: min(380px, 100%);
+  height: 100dvh;
+  overflow-y: auto;
+  border-right: 1px solid var(--sidebar-border);
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.header {
+  padding: 24px 20px 18px;
+}
+
+.title {
+  margin: 0 0 24px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f0f0f;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  color: #737373;
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  height: 40px;
+  padding: 0 16px 0 40px;
+  border: none;
+  border-radius: 8px;
+  background-color: #efefef;
+  color: #0f0f0f;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.input::placeholder {
+  color: #737373;
+}
+
+.input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.divider {
+  height: 1px;
+  background-color: var(--sidebar-border);
+}
+
+.section {
+  padding: 16px 0;
+  flex: 1;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 12px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0f0f0f;
+}
+
+.linkBtn {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0095f6;
+  cursor: pointer;
+}
+
+.linkBtn:hover {
+  color: #00376b;
+}
+
+.resultList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.resultRow {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.resultRow:hover {
+  background-color: #fafafa;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #efefef;
+  color: #262626;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid #e5e5e5;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.username {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f0f0f;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.verified {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: #0095f6;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.subtext {
+  font-size: 13px;
+  color: #737373;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.removeBtn {
+  border: none;
+  background: none;
+  color: #737373;
+  font-size: 20px;
+  line-height: 1;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.removeBtn:hover {
+  color: #0f0f0f;
+}
+
+/* Right-side mobile-style Reels preview grid */
+.explorePanel {
+  flex: 1;
+  min-width: 0;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+}
+
+.exploreGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.reelCard {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  box-sizing: border-box;
+  color: #ffffff;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.reelBadge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: #ffffff;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+}
+
+.reelLabel {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.92);
+  z-index: 1;
+}
+
+.reelHoverOverlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 2;
+}
+
+.reelCard:hover .reelHoverOverlay {
+  opacity: 1;
+}
+
+/* Tablet: stack search panel above grid */
+@media (max-width: 1024px) {
+  .searchPage {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .searchPanel {
+    position: static;
+    width: 100%;
+    height: auto;
+    overflow-y: visible;
+    border-right: none;
+    border-bottom: 1px solid var(--sidebar-border);
+  }
+}
+
+/* Mobile: bottom nav bar */
+@media (max-width: 768px) {
+  .mainContainer {
+    margin-left: 0;
+    width: 100%;
+    padding-bottom: var(--mobile-nav-height);
+  }
+
+  .sidebarContainer {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: var(--mobile-nav-height);
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 0 12px;
+    border-right: none;
+    border-top: 1px solid var(--sidebar-border);
+    overflow-y: visible;
+  }
+
+  .explorePanel {
+    padding: 4px 0 12px;
+  }
+
+  .exploreGrid {
+    gap: 2px;
+  }
+}

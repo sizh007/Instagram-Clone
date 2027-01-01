@@ -1,0 +1,248 @@
+.reelsContainer {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.reels {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+}
+
+/* Wider desktop proportion (3 / 4) with rounded corners and slight bottom gap */
+.reelStage {
+    position: relative;
+    height: 100%;
+    max-height: 100%;
+    aspect-ratio: 3 / 4;
+    max-width: calc(100% - 74px);
+    min-width: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #0b0b0b;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+.reelsContent,
+.video,
+.placeholder {
+    width: 100%;
+    height: 100%;
+}
+
+.video {
+    display: block;
+    object-fit: cover;
+}
+
+.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 14px;
+    background: radial-gradient(circle at top, #222222, #090909 75%);
+}
+
+/* Gradient scrim + bottom metadata */
+.overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 64px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+    color: #ffffff;
+    pointer-events: none;
+}
+
+.creatorDetails {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    pointer-events: auto;
+}
+
+.creatorProfile {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #262626;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    flex-shrink: 0;
+}
+
+.creatorProfile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.creatorId {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.followBtn {
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.followBtn:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.caption {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.audioRow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.9);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Right action column */
+.reelsSocials {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 12px;
+    min-width: 56px;
+    color: #0f0f0f;
+    opacity: 1;
+    visibility: visible;
+    flex-shrink: 0;
+}
+
+.socialItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: #0f0f0f;
+}
+
+.iconBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: #0f0f0f;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.reelsSocials svg {
+    display: block;
+    color: #0f0f0f;
+    stroke: currentColor;
+}
+
+.socialItem:hover .iconBtn {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+.socialItem:active .iconBtn {
+    transform: scale(0.92);
+}
+
+.count {
+    font-size: 12px;
+    font-weight: 600;
+    color: #0f0f0f;
+}
+
+.audioDisc {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px solid #0f0f0f;
+    background-color: #262626;
+    margin-top: 4px;
+}
+
+.audioDisc img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* On small mobile screens, keep a taller Reels feel with floating icons */
+@media (max-width: 767px) {
+    .reels {
+        width: 100%;
+    }
+
+    .reelStage {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        max-width: none;
+        border-radius: 12px;
+    }
+
+    .reelsSocials {
+        position: absolute;
+        right: 10px;
+        bottom: 16px;
+        z-index: 12;
+        color: #ffffff;
+        gap: 12px;
+    }
+
+    .reelsSocials .socialItem,
+    .reelsSocials .iconBtn,
+    .reelsSocials .count,
+    .reelsSocials svg {
+        color: #ffffff;
+    }
+
+    .reelsSocials .audioDisc {
+        border-color: #ffffff;
+    }
+
+    .overlay {
+        padding-right: 64px;
+    }
+}

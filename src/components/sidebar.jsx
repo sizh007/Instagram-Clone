@@ -18,7 +18,7 @@ function Sidebar() {
                         <i className="bi bi-house-door" aria-hidden="true"></i>
                         <span>Home</span>
                     </button>
-                    <button type="button" className={styles.navItem}>
+                    <button type="button" className={styles.navItem} onClick={()=>navigateTo("/reels")}>
                         <i className="bi bi-file-play" aria-hidden="true"></i>
                         <span>Reels</span>
                     </button>
@@ -26,15 +26,15 @@ function Sidebar() {
                         <i className="bi bi-send" aria-hidden="true"></i>
                         <span>Messages</span>
                     </button>
-                    <button type="button" className={styles.navItem}>
+                    <button type="button" className={styles.navItem} onClick={()=>navigateTo("/search")}>
                         <i className="bi bi-search" aria-hidden="true"></i>
                         <span>Search</span>
                     </button>
-                    <button type="button" className={styles.navItem}>
+                    <button type="button" className={styles.navItem} onClick={()=>navigateTo("/notifications")}>
                         <i className="bi bi-balloon-heart" aria-hidden="true"></i>
                         <span>Notifications</span>
                     </button>
-                    <button type="button" className={styles.navItem}>
+                    <button type="button" className={styles.navItem} onClick={()=>navigateTo("/profile")}>
                         <i className="bi bi-person-circle" aria-hidden="true"></i>
                         <span>Profile</span>
                     </button>

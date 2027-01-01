@@ -1,27 +1,97 @@
+:root {
+  --sidebar-width: 15%;
+  --sidebar-border: #dbdbdb;
+  --sidebar-bg: #ffffff;
+  --mobile-nav-height: 56px;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+.mainContainer {
+  box-sizing: border-box;
+  display: flex;
+  width: calc(100% - var(--sidebar-width));
+  margin-left: var(--sidebar-width);
+  min-height: 100dvh;
+  background-color: var(--sidebar-bg);
+  color: #0f0f0f;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.sideBar,
+.sidebarContainer {
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  height: 100dvh;
+  padding: 20px 12px;
+  border-right: 1px solid var(--sidebar-border);
+  background-color: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  z-index: 10;
+}
+
 .notFoundContainer {
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
   padding: 2rem;
   text-align: center;
   background-color: #f8fafc;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 .errorCode {
   margin: 0;
-  font-size: clamp(3.5rem, 10vw, 7rem);
+  font-size: clamp(3.25rem, 9vw, 6.5rem);
   font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.02em;
-  color: #1e293b;
+  letter-spacing: -0.03em;
+  color: #0f172a;
 }
 
 .errorMessage {
   margin: 0.75rem 0 0;
-  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-size: clamp(1.15rem, 2.5vw, 1.5rem);
   font-weight: 500;
   color: #64748b;
+}
+
+@media (max-width: 768px) {
+  .mainContainer {
+    flex-direction: column;
+    margin-left: 0;
+    width: 100%;
+    padding-bottom: var(--mobile-nav-height);
+  }
+
+  .sideBar,
+  .sidebarContainer {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: var(--mobile-nav-height);
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 0 12px;
+    border-right: none;
+    border-top: 1px solid var(--sidebar-border);
+    overflow-y: visible;
+  }
+
+  .notFoundContainer {
+    min-height: calc(100dvh - var(--mobile-nav-height));
+  }
 }
