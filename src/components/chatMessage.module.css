@@ -105,15 +105,21 @@
 
 /* Mobile: stack/toggle full-width panels */
 @media (max-width: 768px) {
+  .chatAreaContainer {
+    overflow-x: hidden;
+  }
+
   .userProfiles {
     flex: 1 1 100%;
     width: 100%;
     min-width: 0;
     border-right: none;
+    -webkit-overflow-scrolling: touch;
   }
 
   .messagePanel {
     display: none;
+    padding: 20px;
   }
 
   /* Toggle .messagePanelOpen on .chatAreaContainer when a chat is selected */

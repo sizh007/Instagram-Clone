@@ -3,6 +3,7 @@
   --sidebar-border: #dbdbdb;
   --sidebar-bg: #ffffff;
   --mobile-nav-height: 56px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 html {
@@ -72,7 +73,8 @@ html {
     flex-direction: column;
     margin-left: 0;
     width: 100%;
-    padding-bottom: var(--mobile-nav-height);
+    overflow-x: hidden;
+    padding-bottom: calc(var(--mobile-nav-height) + var(--safe-bottom));
   }
 
   .sideBar,
@@ -82,16 +84,17 @@ html {
     left: 0;
     right: 0;
     width: 100%;
-    height: var(--mobile-nav-height);
+    height: calc(var(--mobile-nav-height) + var(--safe-bottom));
     flex-direction: row;
     justify-content: space-around;
-    padding: 0 12px;
+    padding: 0 8px var(--safe-bottom);
     border-right: none;
     border-top: 1px solid var(--sidebar-border);
-    overflow-y: visible;
+    overflow: hidden;
   }
 
   .notFoundContainer {
-    min-height: calc(100dvh - var(--mobile-nav-height));
+    min-height: calc(100dvh - var(--mobile-nav-height) - var(--safe-bottom));
+    padding: 1.5rem;
   }
 }

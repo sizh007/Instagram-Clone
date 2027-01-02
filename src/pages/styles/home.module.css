@@ -3,6 +3,7 @@
   --sidebar-border: #dbdbdb;
   --sidebar-bg: #ffffff;
   --mobile-nav-height: 56px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 html {
@@ -16,9 +17,6 @@ html {
   margin-left: var(--sidebar-width);
   width: calc(100% - var(--sidebar-width));
   min-height: 100dvh;
-  margin-top: 0;
-  margin-right: 0;
-  margin-bottom: 0;
   padding: 0;
   background-color: var(--sidebar-bg);
   color: #000000;
@@ -59,7 +57,6 @@ html {
   min-width: 0;
 }
 
-/* Medium screens */
 @media (max-width: 1100px) {
   .mainContainer {
     grid-template-columns: minmax(0, 1fr);
@@ -70,13 +67,13 @@ html {
   }
 }
 
-/* Smaller screens */
 @media (max-width: 768px) {
   .mainContainer {
     grid-template-columns: minmax(0, 1fr);
     margin-left: 0;
     width: 100%;
-    padding-bottom: var(--mobile-nav-height);
+    overflow-x: hidden;
+    padding-bottom: calc(var(--mobile-nav-height) + var(--safe-bottom));
   }
 
   .sidebarContainer {
@@ -85,16 +82,16 @@ html {
     left: 0;
     right: 0;
     width: 100%;
-    height: var(--mobile-nav-height);
+    height: calc(var(--mobile-nav-height) + var(--safe-bottom));
     flex-direction: row;
     justify-content: space-around;
-    padding: 0 12px;
+    padding: 0 8px var(--safe-bottom);
     border-right: none;
     border-top: 1px solid var(--sidebar-border);
-    overflow-y: visible;
+    overflow: hidden;
   }
 
   .feedContainer {
-    padding: 12px;
+    padding: 8px 0 16px;
   }
 }

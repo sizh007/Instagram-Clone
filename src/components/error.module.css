@@ -1,39 +1,34 @@
 .errorContainer {
-    width: 100%;
-    min-height: 100vh;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    padding: 20px;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
 }
 
 .errorCard {
-    max-width: 450px;
-    width: 100%;
-    padding: 20px 30px;
-
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-
-    font-family: Arial, sans-serif;
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1.6;
-    text-align: center;
-
-    color: #d93025;
-    background-color: #fff1f0;
-
-    border: 1px solid #ffccc7;
-    border-radius: 10px;
-
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  max-width: 450px;
+  width: 100%;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
+  color: #d93025;
+  background-color: #fff1f0;
+  border: 1px solid #ffccc7;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
 }
 
 .errorText {
-    margin: 0;
-    word-break: break-word; /* Prevents long URLs from overflowing the card */
+  margin: 0;
+  overflow-wrap: anywhere;
 }

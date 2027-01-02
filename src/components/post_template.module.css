@@ -1,160 +1,162 @@
 /* Main post container */
 .posts {
-    width: 100%;
-    max-width: 470px;
-
-    background-color: #ffffff;
-    font-family: Arial, sans-serif;
+  width: 100%;
+  max-width: 470px;
+  background-color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 .posts,
 .posts * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 /* Post top bar */
 .topBar {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    width: 100%;
-    padding: 12px 4px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 4px;
 }
 
 /* Profile picture */
 .topBar img {
-    width: 42px;
-    height: 42px;
-    flex-shrink: 0;
-
-    border-radius: 50%;
-    object-fit: cover;
-
-    cursor: pointer;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
 }
 
 /* Username + location column */
 .userMeta {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    flex: 1;
-    min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
 }
 
 /* Username */
 .userName {
-    margin: 0;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.25;
-    color: #262626;
-
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-
-    cursor: pointer;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #262626;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
 }
 
 .userName span {
-    font-weight: 400;
-    color: #737373;
+  font-weight: 400;
+  color: #737373;
 }
 
 /* Location */
 .location {
-    margin: 2px 0 0 0;
-    font-size: 12px;
-    line-height: 1.25;
-    color: #737373;
-
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    cursor: pointer;
+  margin: 2px 0 0 0;
+  font-size: 12px;
+  line-height: 1.25;
+  color: #737373;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
 }
 
 /* Three dots */
 .topBar i {
-    margin-left: auto;
-    padding: 8px;
-    flex-shrink: 0;
-
-    font-size: 20px;
-    color: #262626;
-
-    cursor: pointer;
-    transition: opacity 0.2s ease, transform 0.2s ease;
+  margin-left: auto;
+  padding: 8px;
+  flex-shrink: 0;
+  font-size: 20px;
+  color: #262626;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 /* Post image container */
 .actualPost {
-    width: 100%;
-    overflow: hidden;
+  width: 100%;
+  overflow: hidden;
 }
 
 /* Actual post image */
 .actualPost img {
-    display: block;
-
-    width: 100%;
-    height: auto;
-    max-height: 600px;
-
-    object-fit: cover;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 600px;
+  object-fit: cover;
 }
 
 /* Social icons container */
 .socials {
-    display: flex;
-    align-items: center;
-
-    width: 100%;
-    padding: 12px 4px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 12px 4px;
 }
 
 /* All social icons */
 .socials i {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 25px;
-    color: #262626;
-
-    margin-right: 18px;
-
-    cursor: pointer;
-
-    transition: opacity 0.2s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  color: #262626;
+  margin-right: 18px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-/* Hover effect */
-.socials i:hover,
-.topBar i:hover {
+/* Hover effect (pointer devices only) */
+@media (hover: hover) {
+  .socials i:hover,
+  .topBar i:hover {
     opacity: 0.65;
     transform: scale(1.08);
+  }
 }
 
 /* Bookmark icon at the right edge */
 .socials .bookmark {
-    margin-left: auto;
-    margin-right: 0;
+  margin-left: auto;
+  margin-right: 0;
 }
 
 /* Caption */
 .caption {
-    padding: 0 4px 15px;
-    width: 100%;
+  padding: 0 4px 15px;
+  width: 100%;
 }
 
 .caption p {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.5;
-    color: #262626;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #262626;
+  overflow-wrap: anywhere;
+}
 
-    overflow-wrap: anywhere;
+@media (max-width: 768px) {
+  .posts {
+    max-width: 100%;
+  }
+
+  .topBar,
+  .socials,
+  .caption {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .socials i {
+    margin-right: 14px;
+  }
 }

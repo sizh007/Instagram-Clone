@@ -3,6 +3,7 @@
   --sidebar-border: #dbdbdb;
   --sidebar-bg: #ffffff;
   --mobile-nav-height: 56px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 html {
@@ -37,7 +38,6 @@ html {
   z-index: 10;
 }
 
-/* Centered message area occupying the remaining 85% */
 .moreMessage {
   box-sizing: border-box;
   flex: 1;
@@ -64,6 +64,7 @@ html {
   font-weight: 500;
   color: #262626;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .repoLink {
@@ -74,9 +75,11 @@ html {
   transition: color 0.14s ease, border-color 0.14s ease;
 }
 
-.repoLink:hover {
-  color: #00376b;
-  border-bottom-color: #00376b;
+@media (hover: hover) {
+  .repoLink:hover {
+    color: #00376b;
+    border-bottom-color: #00376b;
+  }
 }
 
 .repoLink:focus-visible {
@@ -85,13 +88,13 @@ html {
   border-radius: 3px;
 }
 
-/* Mobile: bottom nav bar */
 @media (max-width: 768px) {
   .mainContainer {
     flex-direction: column;
     margin-left: 0;
     width: 100%;
-    padding-bottom: var(--mobile-nav-height);
+    overflow-x: hidden;
+    padding-bottom: calc(var(--mobile-nav-height) + var(--safe-bottom));
   }
 
   .sidebarContainer {
@@ -100,21 +103,22 @@ html {
     left: 0;
     right: 0;
     width: 100%;
-    height: var(--mobile-nav-height);
+    height: calc(var(--mobile-nav-height) + var(--safe-bottom));
     flex-direction: row;
     justify-content: space-around;
-    padding: 0 12px;
+    padding: 0 8px var(--safe-bottom);
     border-right: none;
     border-top: 1px solid var(--sidebar-border);
-    overflow-y: visible;
+    overflow: hidden;
   }
 
   .moreMessage {
-    min-height: calc(100dvh - var(--mobile-nav-height));
-    padding: 1.5rem;
+    min-height: calc(100dvh - var(--mobile-nav-height) - var(--safe-bottom));
+    padding: 1rem;
   }
 
   .message {
-    padding: 22px 24px;
+    padding: 20px 18px;
+    border-radius: 12px;
   }
 }

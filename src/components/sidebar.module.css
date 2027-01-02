@@ -1,187 +1,232 @@
 .sidebar {
-    box-sizing: border-box;
-    width: 100%;
-    height: 100%;
-    padding: 24px 12px 20px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 24px 12px 20px;
 
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 
-    background-color: #ffffff;
-    border-right: 1px solid #dbdbdb;
+  background-color: #ffffff;
+  border-right: 1px solid #dbdbdb;
 
-    overflow-y: auto;
-    overflow-x: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .upperSidebar,
 .lowerSidebar,
 .navLinks {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    gap: 6px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 6px;
 }
 
 /* Wordmark (prefer <button type="button"> or <Link> in JSX) */
 .instagram_text {
-    display: inline-flex;
-    align-items: center;
-    width: fit-content;
-    margin: 0 0 24px;
-    padding: 8px 12px;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin: 0 0 24px;
+  padding: 8px 12px;
 
-    background: transparent;
-    border: none;
-    border-radius: 10px;
-    text-decoration: none;
-    color: #000000;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #000000;
 
-    font-family: "Grand Hotel", "Brush Script MT", cursive;
-    font-size: 40px;
-    line-height: 1;
-    letter-spacing: 0.6px;
-    cursor: pointer;
-    user-select: none;
-    -webkit-font-smoothing: antialiased;
+  font-family: "Grand Hotel", "Brush Script MT", cursive;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
 }
 
 .instagram_text:focus-visible {
-    outline: 2px solid #000000;
-    outline-offset: 2px;
+  outline: 2px solid #000000;
+  outline-offset: 2px;
 }
 
 /* Nav items */
 .navItem {
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    gap: 16px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 16px;
 
-    width: 100%;
-    min-height: 52px;
-    padding: 13px 14px;
-    margin: 0;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 14px;
+  margin: 0;
 
-    background: transparent;
-    border: none;
-    border-radius: 10px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
 
-    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: 18px;
-    font-weight: 500;
-    line-height: 26px;
-    letter-spacing: -0.01em;
-    color: #111111;
-    text-align: left;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+  color: #111111;
+  text-align: left;
 
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 
-    cursor: pointer;
-    user-select: none;
-    transition: background-color 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .navItem span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .navItem i {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 26px;
-    height: 26px;
-    flex-shrink: 0;
-    font-size: 25px;
-    line-height: 1;
-    color: #000000;
-    transition: transform 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  font-size: 25px;
+  line-height: 1;
+  color: #000000;
+  transition: transform 0.15s ease;
 }
 
-.navItem:hover {
+@media (hover: hover) {
+  .navItem:hover {
     background-color: #f2f2f2;
     color: #000000;
-}
+  }
 
-.navItem:hover i {
+  .navItem:hover i {
     transform: scale(1.04);
+  }
 }
 
 .navItem:focus-visible {
-    outline: 2px solid #000000;
-    outline-offset: 2px;
+  outline: 2px solid #000000;
+  outline-offset: 2px;
 }
 
 .navItemActive {
-    font-weight: 700;
-    color: #000000;
+  font-weight: 700;
+  color: #000000;
 }
 
 /* Medium screens: icon-only rail */
 @media (max-width: 1100px) {
-    .sidebar {
-        align-items: center;
-        padding: 24px 8px 20px;
-    }
+  .sidebar {
+    align-items: center;
+    padding: 24px 8px 20px;
+  }
 
-    .upperSidebar,
-    .lowerSidebar,
-    .navLinks {
-        align-items: center;
-    }
+  .upperSidebar,
+  .lowerSidebar,
+  .navLinks {
+    align-items: center;
+  }
 
-    .instagram_text {
-        justify-content: center;
-        margin-bottom: 20px;
-        padding: 0;
-        width: 48px;
-        height: 48px;
-        font-size: 0;
-    }
+  .instagram_text {
+    justify-content: center;
+    margin-bottom: 20px;
+    padding: 0;
+    width: 48px;
+    height: 48px;
+    font-size: 0;
+  }
 
-    .instagram_text::before {
-        content: "\F215";
-        font-family: "bootstrap-icons";
-        font-size: 24px;
-        line-height: 1;
-    }
+  .instagram_text::before {
+    content: "\F215";
+    font-family: "bootstrap-icons";
+    font-size: 24px;
+    line-height: 1;
+  }
 
-    .navItem {
-        justify-content: center;
-        width: 48px;
-        height: 48px;
-        min-height: 48px;
-        padding: 0;
-        gap: 0;
-    }
+  .navItem {
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    min-height: 48px;
+    padding: 0;
+    gap: 0;
+  }
 
-    .navItem span {
-        display: none;
-    }
+  .navItem span {
+    display: none;
+  }
 }
 
-/* Smaller screens */
+/* Mobile phones: horizontal bottom navigation bar */
 @media (max-width: 768px) {
-    .instagram_text,
-    .navItem {
-        width: 44px;
-        height: 44px;
-        min-height: 44px;
-    }
+  .sidebar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    width: 100%;
+    height: 100%;
+    padding: 0 6px;
+    border-right: none;
+    overflow: hidden;
+  }
+
+  .upperSidebar,
+  .navLinks {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    width: 100%;
+    gap: 2px;
+  }
+
+  .lowerSidebar {
+    display: none;
+  }
+
+  .instagram_text {
+    display: none;
+  }
+
+  .navItem {
+    flex: 1 1 0;
+    justify-content: center;
+    width: auto;
+    max-width: 64px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    gap: 0;
+    border-radius: 8px;
+  }
+
+  .navItem i {
+    width: 24px;
+    height: 24px;
+    font-size: 22px;
+  }
+
+  .navItem span {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .navItem,
-    .navItem i {
-        transition: none;
-    }
+  .navItem,
+  .navItem i {
+    transition: none;
+  }
 
-    .navItem:hover i {
-        transform: none;
-    }
+  .navItem:hover i {
+    transform: none;
+  }
 }

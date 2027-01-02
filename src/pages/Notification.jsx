@@ -1,7 +1,8 @@
+import { useState } from 'react';
 import Sidebar from '../components/sidebar.jsx';
 import styles from './styles/notification.module.css';
 
-const NOTIFICATIONS = {
+const INITIAL_NOTIFICATIONS = {
     today: [
         {
             id: 'n1',
@@ -53,15 +54,27 @@ const NOTIFICATIONS = {
     ],
 };
 
-function NotificationRow({ item }) {
+function NotificationRow({ item, onToggleFollow }) {
+    const badgeClass =
+        item.type === 'like'
+            ? styles.badgeLike
+            : item.type === 'comment'
+              ? styles.badgeComment
+              : styles.badgeFollow;
+
     return (
         <li className={styles.notificationRow}>
-            <div className={styles.avatar}>{item.initials}</div>
+            <div className={styles.avatarWrap}>
+                <div className={item.type === 'follow' ? styles.avatarPlain : styles.avatarRing}>
+                    <div className={styles.avatar}>{item.initials}</div>
+                </div>
+                <span className={`${styles.badge} ${badgeClass}`} aria-hidden="true" />
+            </div>
 
             <div className={styles.content}>
                 <p className={styles.message}>
                     <span className={styles.username}>{item.username}</span>{' '}
-                    {item.text}{' '}
+                    <span className={styles.bodyText}>{item.text}</span>{' '}
                     <span className={styles.time}>{item.time}</span>
                 </p>
             </div>
@@ -69,9 +82,8 @@ function NotificationRow({ item }) {
             {item.type === 'follow' ? (
                 <button
                     type="button"
-                    className={
-                        item.isFollowing ? styles.followingBtn : styles.followBtn
-                    }
+                    onClick={() => onToggleFollow(item.id)}
+                    className={item.isFollowing ? styles.followingBtn : styles.followBtn}
                 >
                     {item.isFollowing ? 'Following' : 'Follow'}
                 </button>
@@ -87,6 +99,19 @@ function NotificationRow({ item }) {
 }
 
 function Notification() {
+    const [notifications, setNotifications] = useState(INITIAL_NOTIFICATIONS);
+
+    const handleToggleFollow = (id) => {
+        setNotifications((prev) => ({
+            today: prev.today.map((item) =>
+                item.id === id ? { ...item, isFollowing: !item.isFollowing } : item
+            ),
+            thisWeek: prev.thisWeek.map((item) =>
+                item.id === id ? { ...item, isFollowing: !item.isFollowing } : item
+            ),
+        }));
+    };
+
     return (
         <div className={styles.mainContainer}>
             <aside className={styles.sidebarContainer}>
@@ -98,25 +123,35 @@ function Notification() {
                     <h1 className={styles.title}>Notifications</h1>
                 </header>
 
-                <section className={styles.section}>
-                    <h2 className={styles.sectionTitle}>Today</h2>
-                    <ul className={styles.list}>
-                        {NOTIFICATIONS.today.map((item) => (
-                            <NotificationRow key={item.id} item={item} />
-                        ))}
-                    </ul>
-                </section>
+                <div className={styles.feedColumn}>
+                    <section className={styles.section}>
+                        <h2 className={styles.sectionTitle}>Today</h2>
+                        <ul className={styles.list}>
+                            {notifications.today.map((item) => (
+                                <NotificationRow
+                                    key={item.id}
+                                    item={item}
+                                    onToggleFollow={handleToggleFollow}
+                                />
+                            ))}
+                        </ul>
+                    </section>
 
-                <div className={styles.divider} />
+                    <div className={styles.divider} />
 
-                <section className={styles.section}>
-                    <h2 className={styles.sectionTitle}>This week</h2>
-                    <ul className={styles.list}>
-                        {NOTIFICATIONS.thisWeek.map((item) => (
-                            <NotificationRow key={item.id} item={item} />
-                        ))}
-                    </ul>
-                </section>
+                    <section className={styles.section}>
+                        <h2 className={styles.sectionTitle}>This week</h2>
+                        <ul className={styles.list}>
+                            {notifications.thisWeek.map((item) => (
+                                <NotificationRow
+                                    key={item.id}
+                                    item={item}
+                                    onToggleFollow={handleToggleFollow}
+                                />
+                            ))}
+                        </ul>
+                    </section>
+                </div>
             </main>
         </div>
     );
